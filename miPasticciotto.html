@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="styles.css">
+
+  <title>MiPasticciotto — Lecce Pastry in Milan</title>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#hero" class="nav__logo">
+      <img src="images/logo.png" alt="MiPasticciotto Logo">
+      <span>MiPasticciotto</span>
+    </a>
+
+    <ul class="nav__links" id="navLinks">
+      <li class="link"><a href="#story">Our Story</a></li>
+      <li class="link"><a href="#builder">Build Yours</a></li>
+      <li class="link"><a href="#reviews">Reviews</a></li>
+      <li class="link"><a href="#visit">Visit Us</a></li>
+      <li class="link mobile-only"><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="button desktop-only">Contact</a>
+
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu">☰</div>
+  </nav>
+
+  <main>
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="hero-section">
+      <div class="hero-image">
+        <img src="images/hero-pasticciotto.jpg" alt="Freshly baked pasticciotto leccese">
+      </div>
+
+      <div class="text">
+        <h1>From Lecce to Milan, baked your way</h1>
+        <p>Warm shortcrust pastry, rich fillings, and morning coffee crafted for fast Milan days.</p>
+        <a href="#builder" class="hero-btn">Create Your Pasticciotto</a>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OUR STORY -->
+    <section id="story" class="intro-section">
+      <h2>Our Story</h2>
+      <div class="text">
+        <span>MiPasticciotto brings traditional Salento pastry craft from Lecce to Milan, pairing warm morning routines with customizable fillings.</span>
+      </div>
+
+      <div class="intro-section-1">
+        <div class="intro-container-1">
+          <div class="left-column-1">
+            <div class="cell">
+              <span><b>Lecce Roots</b></span>
+              <p>Inspired by classic Salento pasticcerie, with golden shortcrust pastry and rich custard at the heart of every batch.</p>
+            </div>
+            <div class="cell">
+              <span><b>Milan Rhythm</b></span>
+              <p>Designed for quick mornings, study breaks, and coffee stops across Milan without losing artisanal character.</p>
+            </div>
+          </div>
+
+          <div class="right-column-1">
+            <img src="images/story-lecce.jpg" alt="Traditional pastry craft inspired by Lecce">
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-section-2">
+        <div class="intro-container-2">
+          <div class="left-column-2">
+            <img src="images/story-milan.jpg" alt="MiPasticciotto counter and coffee in Milan">
+          </div>
+
+          <div class="right-column-2">
+            <div class="cell">
+              <span><b>Made Your Way</b></span>
+              <p>Pick your pastry base, filling, and glaze so every pasticciotto matches your exact craving.</p>
+            </div>
+            <div class="cell">
+              <span><b>Daily Freshness</b></span>
+              <p>Small-batch baking and curated pairings so you always get crisp pastry and smooth filling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll("#navLinks a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+  </script>
+</body>
+</html>
