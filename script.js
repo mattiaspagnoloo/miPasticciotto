@@ -1,0 +1,145 @@
+const hamburgerBtn = document.getElementById("hamburger");
+const menuLinks = document.getElementById("navLinks");
+
+if (hamburgerBtn && menuLinks) {
+  hamburgerBtn.addEventListener("click", function () {
+    menuLinks.classList.toggle("active");
+  });
+
+  const navItems = document.querySelectorAll("#navLinks a");
+  for (let i = 0; i < navItems.length; i++) {
+    navItems[i].addEventListener("click", function () {
+      menuLinks.classList.remove("active");
+    });
+  }
+}
+
+let slideIndex = 0;
+const storySlides = document.querySelectorAll("#storySlides .slide");
+
+function showStorySlide(index) {
+  if (!storySlides.length) {
+    return;
+  }
+  for (let i = 0; i < storySlides.length; i++) {
+    storySlides[i].classList.remove("active");
+  }
+  slideIndex = (index + storySlides.length) % storySlides.length;
+  storySlides[slideIndex].classList.add("active");
+}
+
+function changeSlide(step) {
+  showStorySlide(slideIndex + step);
+}
+
+setInterval(function () {
+  changeSlide(1);
+}, 4000);
+
+function setCookie(cookie_name, cookie_value, cookie_validity_in_days) {
+  document.cookie = cookie_name + "=" + cookie_value + "; max-age=" + (cookie_validity_in_days * 86400) + "; path=/";
+}
+
+function getCookie(cname) {
+  let name = cname + "=";
+  let decodedCookie = decodeURIComponent(document.cookie);
+  let ca = decodedCookie.split(";");
+  for (let i = 0; i < ca.length; i++) {
+    let c = ca[i];
+    while (c.charAt(0) === " ") {
+      c = c.substring(1);
+    }
+    if (c.indexOf(name) === 0) {
+      return c.substring(name.length, c.length);
+    }
+  }
+  return "";
+}
+
+let basketTotal = 0;
+let basketListText = "";
+
+function calculateCurrentPasticciotto() {
+  let doughParts = document.getElementById("doughSelect").value.split("|");
+  let fillingParts = document.getElementById("fillingSelect").value.split("|");
+  let secondFillingParts = document.getElementById("secondFillingSelect").value.split("|");
+
+  let doughName = doughParts[0];
+  let doughPrice = parseFloat(doughParts[1]);
+
+  let fillingName = fillingParts[0];
+  let fillingPrice = parseFloat(fillingParts[1]);
+
+  let secondFillingName = secondFillingParts[0];
+  let secondFillingPrice = parseFloat(secondFillingParts[1]);
+
+  let totalPrice = doughPrice + fillingPrice + secondFillingPrice;
+  let description = doughName + " + " + fillingName;
+
+  if (secondFillingName !== "None") {
+    description = description + " + " + secondFillingName;
+  }
+  if (document.getElementById("extraCoconut").checked) {
+    totalPrice = totalPrice + 0.50;
+    description = description + " + Coconut flakes";
+  }
+  if (document.getElementById("extraSmarties").checked) {
+    totalPrice = totalPrice + 0.60;
+    description = description + " + Smarties";
+  }
+  if (document.getElementById("extraDouble").checked) {
+    totalPrice = totalPrice + 1.00;
+    description = description + " + Extra double filling";
+  }
+
+  let summaryText = "Current price: €" + totalPrice.toFixed(2) + " — " + description;
+  document.getElementById("demo").innerHTML = summaryText;
+
+  return {
+    description: description,
+    price: totalPrice
+  };
+}
+
+function addToBasket() {
+  let item = calculateCurrentPasticciotto();
+  basketTotal = basketTotal + item.price;
+
+  if (basketListText === "") {
+    basketListText = item.description + " (€" + item.price.toFixed(2) + ")";
+  } else {
+    basketListText = basketListText + " | " + item.description + " (€" + item.price.toFixed(2) + ")";
+  }
+
+  document.getElementById("basketItems").innerHTML = basketListText;
+  document.getElementById("basketTotal").innerHTML = "Total: €" + basketTotal.toFixed(2);
+  setCookie("basket_total", basketTotal.toFixed(2), 7);
+}
+
+function subscribeNewsletter() {
+  let emailValue = document.getElementById("emailInput").value;
+  if (emailValue === "") {
+    document.getElementById("newsletterMessage").innerHTML = "Please enter an email address.";
+  } else {
+    document.getElementById("newsletterMessage").innerHTML = "Subscribed: " + emailValue;
+    setCookie("newsletter_email", emailValue, 30);
+  }
+}
+
+const doughSelect = document.getElementById("doughSelect");
+const fillingSelect = document.getElementById("fillingSelect");
+const secondFillingSelect = document.getElementById("secondFillingSelect");
+const extraCoconut = document.getElementById("extraCoconut");
+const extraSmarties = document.getElementById("extraSmarties");
+const extraDouble = document.getElementById("extraDouble");
+const addToBasketBtn = document.getElementById("addToBasketBtn");
+const newsletterBtn = document.getElementById("newsletterBtn");
+
+if (doughSelect) doughSelect.addEventListener("change", calculateCurrentPasticciotto);
+if (fillingSelect) fillingSelect.addEventListener("change", calculateCurrentPasticciotto);
+if (secondFillingSelect) secondFillingSelect.addEventListener("change", calculateCurrentPasticciotto);
+if (extraCoconut) extraCoconut.addEventListener("change", calculateCurrentPasticciotto);
+if (extraSmarties) extraSmarties.addEventListener("change", calculateCurrentPasticciotto);
+if (extraDouble) extraDouble.addEventListener("change", calculateCurrentPasticciotto);
+if (addToBasketBtn) addToBasketBtn.addEventListener("click", addToBasket);
+if (newsletterBtn) newsletterBtn.addEventListener("click", subscribeNewsletter);

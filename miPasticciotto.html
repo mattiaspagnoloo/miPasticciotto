@@ -1,31 +1,27 @@
 <!DOCTYPE html>
+<!-- Webcomm boilerplate -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css">
-
   <title>MiPasticciotto — Lecce Pastry in Milan</title>
+  <meta name="description" content="MiPasticciotto: custom Lecce pasticciotti in Milan.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <!-- NAVBAR -->
   <nav class="navbar">
     <a href="#hero" class="nav__logo">
-      <img src="images/logo.png" alt="MiPasticciotto Logo">
+      <img src="./imgs/miPasticciotto_logo.png" alt="MiPasticciotto">
       <span>MiPasticciotto</span>
     </a>
 
     <ul class="nav__links" id="navLinks">
       <li class="link"><a href="#story">Our Story</a></li>
       <li class="link"><a href="#builder">Build Yours</a></li>
-      <li class="link"><a href="#reviews">Reviews</a></li>
+      <li class="link"><a href="#basket">Basket</a></li>
       <li class="link"><a href="#visit">Visit Us</a></li>
       <li class="link mobile-only"><a href="#contact">Contact</a></li>
     </ul>
@@ -36,79 +32,99 @@
   </nav>
 
   <main>
-    <!-- SECTION 1: HERO -->
     <section id="hero" class="hero-section">
-      <div class="hero-image">
-        <img src="images/hero-pasticciotto.jpg" alt="Freshly baked pasticciotto leccese">
-      </div>
+      <video class="hero-video" autoplay muted loop playsinline poster="./imgs/pasticciotto_sfondo1.jpg">
+        <source src="./imgs/Pasticciotto_hero.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-overlay"></div>
 
       <div class="text">
-        <h1>From Lecce to Milan, baked your way</h1>
-        <p>Warm shortcrust pastry, rich fillings, and morning coffee crafted for fast Milan days.</p>
+        <h1>Crafted in and for Milan</h1>
+        <p>Warm shortcrust pastry, rich fillings, and morning coffee crafted from the warmth of Salento.</p>
         <a href="#builder" class="hero-btn">Create Your Pasticciotto</a>
       </div>
     </section>
 
-    <!-- SECTION 2: OUR STORY -->
-    <section id="story" class="intro-section">
-      <h2>Our Story</h2>
-      <div class="text">
-        <span>MiPasticciotto brings traditional Salento pastry craft from Lecce to Milan, pairing warm morning routines with customizable fillings.</span>
+    <div class="stripe-divider">
+      <div class="marquee-track">
+        <span>✦ AUTHENTIC LECCE RECIPE SINCE 1958 ✦ BAKED FRESH DAILY ✦ SHORTCRUST & CUSTARD ✦ FROM SALENTO TO MILAN ✦ AUTHENTIC LECCE RECIPE SINCE 1958 ✦ BAKED FRESH DAILY ✦</span>
       </div>
+    </div>
 
-      <div class="intro-section-1">
-        <div class="intro-container-1">
-          <div class="left-column-1">
-            <div class="cell">
-              <span><b>Lecce Roots</b></span>
-              <p>Inspired by classic Salento pasticcerie, with golden shortcrust pastry and rich custard at the heart of every batch.</p>
-            </div>
-            <div class="cell">
-              <span><b>Milan Rhythm</b></span>
-              <p>Designed for quick mornings, study breaks, and coffee stops across Milan without losing artisanal character.</p>
-            </div>
+    <!-- SECTION 2: RECIPE FROM 1958 & SLIDER -->
+    <section id="story" class="story-section">
+      <div class="story-container">
+
+        <!-- Sinistra: Foto che scorrono -->
+        <div class="story-slider">
+          <div class="slides-wrapper" id="storySlides">
+            <img src="./imgs/pasticciotto3.jpeg" class="slide active" alt="Pasticciotto">
+            <img src="./imgs/puglia- Italy _3.jfif" class="slide" alt="Puglia">
+            <img src="./imgs/pasticciotto2.jpeg" class="slide" alt="Pasticciotto">
           </div>
+          <!-- Frecce per scorrere manualmente -->
+          <button type="button" class="slider-btn prev" onclick="changeSlide(-1)" aria-label="Previous photo">&#10094;</button>
+          <button type="button" class="slider-btn next" onclick="changeSlide(1)" aria-label="Next photo">&#10095;</button>
+        </div>
 
-          <div class="right-column-1">
-            <img src="images/story-lecce.jpg" alt="Traditional pastry craft inspired by Lecce">
+        <!-- Destra: Storytelling Recipe from 1958 -->
+        <div class="story-text">
+          <span class="story-subtitle">OUR HERITAGE</span>
+          <h2>Original Recipe from 1958</h2>
+          <p>
+            Every MiPasticciotto starts with a closely guarded family recipe born in a small pastry workshop in Lecce back in 1958.
+          </p>
+          <p>
+            Crisp, golden shortcrust pastry baked until slightly caramelized on top, hugging a heart of velvety, warm pastry cream. Today, we bring that exact Salento morning ritual to the heart of Milan—ready to be enjoyed classic or customized your way.
+          </p>
+          <div class="story-badges">
           </div>
         </div>
+
       </div>
 
-      <div class="intro-section-2">
-        <div class="intro-container-2">
-          <div class="left-column-2">
-            <img src="images/story-milan.jpg" alt="MiPasticciotto counter and coffee in Milan">
-          </div>
 
-          <div class="right-column-2">
-            <div class="cell">
-              <span><b>Made Your Way</b></span>
-              <p>Pick your pastry base, filling, and glaze so every pasticciotto matches your exact craving.</p>
-            </div>
-            <div class="cell">
-              <span><b>Daily Freshness</b></span>
-              <p>Small-batch baking and curated pairings so you always get crisp pastry and smooth filling.</p>
-            </div>
-          </div>
-        </div>
+    <!-- REVIEWS -->
+    <section id="reviews" class="reviews-section">
+      <h2>Customer Reviews</h2>
+      <div class="reviews-list">
+        <article class="review-card">
+          <h3>Giulia M.</h3>
+          <p>"Warm pastry crust and rich custard right in Milan. Feels like a morning stop in Lecce."</p>
+        </article>
+        <article class="review-card">
+          <h3>Marco R.</h3>
+          <p>"Loved building my own pasticciotto with pistachio cream and coconut flakes."</p>
+        </article>
+        <article class="review-card">
+          <h3>Elena B.</h3>
+          <p>"Great option for gluten-free shortcrust without losing the traditional flavor."</p>
+        </article>
       </div>
+    </section>
+
+    <!-- VISIT US & NEWSLETTER -->
+    <section id="visit" class="visit-section">
+      <h2>Visit Us & Find Your Pasticciotto</h2>
+      <p>Come discover our warm pasticciotti in Milan and sign up for fresh oven updates.</p>
+
+      <div class="visit-gallery">
+        <img src="./imgs/pasticciotto_sfondo1.jpg" alt="MiPasticciotto counter">
+        <img src="./imgs/pasticciotto2.jpeg" alt="Fresh pasticciotti">
+        <img src="./imgs/pasticciotto3.jpeg" alt="Pasticciotto detail">
+      </div>
+
+      <form id="newsletterForm" class="newsletter-form">
+        <label for="emailInput">Newsletter email:</label>
+        <input type="text" id="emailInput" placeholder="your.name@email.com">
+        <button type="button" id="newsletterBtn" class="button">Subscribe</button>
+      </form>
+      <p id="newsletterMessage"></p>
     </section>
   </main>
 
-  <script>
-    const hamburger = document.getElementById("hamburger");
-    const navLinks = document.getElementById("navLinks");
+   <script src="./script.js"></script>
 
-    hamburger.addEventListener("click", () => {
-      navLinks.classList.toggle("active");
-    });
-
-    document.querySelectorAll("#navLinks a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-      });
-    });
-  </script>
 </body>
 </html>
