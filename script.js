@@ -184,3 +184,17 @@ if (extraSugar) extraSugar.addEventListener("change", calculateCurrentPasticciot
 if (addToBasketBtn) addToBasketBtn.addEventListener("click", addToBasket);
 if (clearBasketBtn) clearBasketBtn.addEventListener("click", clearBasket);
 if (newsletterBtn) newsletterBtn.addEventListener("click", subscribeNewsletter);
+
+function placeOrder() {
+  if (basketTotal === 0) {
+    document.getElementById("orderMessage").innerHTML = "Your basket is empty. Add a pasticciotto first.";
+  } else {
+    document.getElementById("orderMessage").innerHTML = "Order ready for pickup in Crocetta";
+    setCookie("last_order_total", basketTotal.toFixed(2), 7);
+  }
+}
+
+const orderNowBtn = document.getElementById("orderNowBtn");
+if (orderNowBtn) {
+  orderNowBtn.addEventListener("click", placeOrder);
+}

@@ -7,6 +7,7 @@
   <title>MiPasticciotto — Lecce Pastry in Milan</title>
   <meta name="description" content="MiPasticciotto: custom Lecce pasticciotti in Milan.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,8 +15,7 @@
 
   <nav class="navbar">
     <a href="#hero" class="nav__logo">
-      <img src="./imgs/miPasticciotto_logo.png" alt="MiPasticciotto">
-      <span>MiPasticciotto</span>
+      <img src="./imgs/logo.png" alt="MiPasticciotto">
     </a>
 
     <ul class="nav__links" id="navLinks">
@@ -51,7 +51,11 @@
 
     <div class="stripe-divider">
       <div class="marquee-track">
-        <span>✦ MIPASTICCIOTTO ✦ MIPASTICCIOTTO ✦ MIPASTICCIOTTO ✦ MIPASTICCIOTTO ✦ MIPASTICCIOTTO ✦ MIPASTICCIOTTO </span>
+        <span> ✦ MiPasticciotto ✦ from Salento, with love 
+          ✦ MiPasticciotto ✦ from Salento, with love 
+          ✦ MiPasticciotto ✦ from Salento, with love 
+          ✦ MiPasticciotto ✦ from Salento, with love
+        ✦ MiPasticciotto ✦ from Salento, with love </span>
       </div>
     </div>
 
@@ -78,13 +82,44 @@
           <span class="story-subtitle">OUR HERITAGE</span>
           <h2>A Family Recipe That Traveled North</h2>
           <p>
-           Passed down through generations in Lecce, our recipe relies on honest proportions, slow baking, and a shortcrust that stays crisp and fragrant from the first bite to the last.
-          </p>
+Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam, and sweet cravings to share from morning coffee to afternoon breaks, every bite brings the warmth of a classic Salento pastry shop into your day.          </p>
           <p>
-           Inside, a warm, spoon-soft heart waiting to surprise you. We brought this Salento morning classic to Milan so you can savor tradition, or experiment with new combinations.
+           Born in a small family workshop in Lecce and now part of everyday life in Crocetta, Milan, every pasticciotto is baked fresh so you can enjoy the timeless original or customize every detail to your own taste.
           </p>
         </div>
 
+      </div>
+    </section>
+
+<!-- SECTION 2B: WHAT YOU CAN FIND -->
+    <section id="find" class="find-section">
+      <div class="find-box">
+        <div class="find-intro">
+          <span class="story-subtitle">AT OUR CROCETTA COUNTER</span>
+          <h2>What You Can Find</h2>
+          <p>
+            Before you build your custom pasticciotto, discover what comes out of our Crocetta ovens every morning: warm shortcrust classics, rich creams and jams, and morning pairings.
+          </p>
+        </div>
+
+        <div class="find-items">
+          <div class="find-card">
+            <img src="./imgs/pasticciotto3.jpeg" alt="Warm shortcrust pasticciotti">
+            <h3>Warm Pasticciotti</h3>
+            <p>Classic Lecce, cocoa, wholemeal honey, or gluten-free shortcrust baked fresh.</p>
+          </div>
+
+          <div class="find-card">
+            <img src="./imgs/pasticciotto2.jpeg" alt="Creams and jams">
+            <h3>Creams &amp; Jams</h3>
+            <p>Pastry cream, pistachio, hazelnut, Nutella, dark or white chocolate, and sour cherry jam.</p>
+          </div>
+
+          <div class="find-card">
+            <img src="./imgs/pasticciotto4.jpeg" alt="Morning coffee and treats">
+            <h3>Morning Ritual &amp; Extras</h3>
+            <p>Pair your pastry with espresso or caffè leccese, or add crunchy toppings and double filling.</p>
+        </div>
       </div>
     </section>
 
@@ -168,18 +203,20 @@
         <!-- Colonna destra: Anteprima visiva del tuo pasticciotto + Basket -->
         <div class="builder-sidebar">
           <div class="preview-card">
-            <span class="story-subtitle">LIVE PREVIEW</span>
+            <span class="story-subtitle">PREVIEW</span>
             <img id="previewImage" src="./imgs/pasticciotto4.jpeg" alt="Your custom pasticciotto preview">
             <h3 id="previewTitle">Classic Lecce shortcrust + Pastry cream</h3>
             <p id="previewExtras">No extra toppings selected</p>
             <p id="demo" class="preview-price">Current price: €2.50</p>
           </div>
 
-          <div id="basket" class="basket-box">
+        <div id="basket" class="basket-box">
             <h3>Your Basket</h3>
             <p id="basketItems">No items in basket yet.</p>
             <p id="basketTotal" class="basket-total">Total: €0.00</p>
+            <button type="button" id="orderNowBtn" class="button">Order Now</button>
             <button type="button" id="clearBasketBtn" class="button button-secondary">Clear Basket</button>
+            <p id="orderMessage"></p>
           </div>
         </div>
       </div>
@@ -299,26 +336,26 @@ This place is a refreshing exception.💙🤩💙"</p>
       </div>
     </section>
 
-    <!-- SECTION 5: VISIT US & FIND YOUR PASTICCIOTTO -->
+  <!-- SECTION 5: VISIT US & NEWSLETTER -->
     <section id="visit" class="visit-section">
       <div class="visit-header">
         <span class="story-subtitle">FIND YOUR PASTICCIOTTO</span>
-        <h2>Visit Us in Milan</h2>
-        <p>Come taste our warm pasticciotti straight from the oven and sign up for fresh batch alerts.</p>
+        <h2>Find Your Pasticciotto in Crocetta</h2>
+        <p>Drop by our neighborhood bakery in Crocetta for a warm pasticciotto, a morning coffee, and fresh oven alerts.</p>
       </div>
 
       <div class="visit-layout">
-        <!-- Info luogo + come arrivare -->
+        <!-- Colonna sinistra: indirizzo, mezzi e newsletter -->
         <div class="visit-info">
-          <h3>MiPasticciotto — Flagship Bakery</h3>
-          <p><strong>Address:</strong> Via Torino 45, 20123 Milano (MI)</p>
+          <h3>MiPasticciotto, a Bakery in Crocetta</h3>
+          <p><strong>Address:</strong> Corso di Porta Romana 92 (Crocetta), 20122 Milano (MI)</p>
           <p><strong>Opening Hours:</strong> Mon–Sun, 07:30 – 20:00</p>
 
           <h4>How to reach us</h4>
           <ul class="directions-list">
-            <li><strong>Metro M1 / M3:</strong> Get off at <em>Duomo</em> (3 minutes walk along Via Torino).</li>
-            <li><strong>Metro M2:</strong> Get off at <em>Sant'Ambrogio</em> (8 minutes walk).</li>
-            <li><strong>Tram:</strong> Lines 2, 3, and 14 — stop <em>Via Torino / Via Palla</em> right in front of the shop.</li>
+            <li><strong>Metro M3:</strong> Get off at <em>Crocetta</em> (2 min walk) or <em>Porta Romana</em> (5 min walk).</li>
+            <li><strong>Tram:</strong> Line 16 — stop <em>Corso di Porta Romana / Crocetta</em> right outside.</li>
+            <li><strong>Bus / Filobus:</strong> Lines 90, 91, or 94 within a few minutes' walk.</li>
           </ul>
 
           <form id="newsletterForm" class="newsletter-form">
@@ -329,20 +366,19 @@ This place is a refreshing exception.💙🤩💙"</p>
           <p id="newsletterMessage"></p>
         </div>
 
-        <!-- Foto posizione / mappa + foto locale -->
+        <!-- Colonna destra: foto posizione / mappa e foto locale -->
         <div class="visit-media">
           <div class="map-card">
-            <img src="./imgs/mappa_milano.jpg" alt="Map location of MiPasticciotto in Via Torino 45, Milan">
-            <span>📍 Via Torino 45, Milan — 3 min from Piazza del Duomo</span>
+            <img src="./imgs/crocetta_mappa.jpeg" alt="Location of MiPasticciotto in Crocetta, Milan">
+            <span>Corso di Porta Romana 92, Crocetta. It is 2 min from Metro Crocetta (M3)</span>
           </div>
           <div class="visit-gallery">
-            <img src="./imgs/pasticciotto_sfondo1.jpg" alt="MiPasticciotto counter">
-            <img src="./imgs/pasticciotto2.jpeg" alt="Fresh pasticciotti">
+            <img src="./imgs/crocetta.jpg" alt="MiPasticciotto counter">
+            <img src="./imgs/vetrina.png" alt="Fresh pasticciotti">
           </div>
         </div>
       </div>
     </section>
-  </main>
 
   <!-- FOOTER -->
   <footer id="contact" class="site-footer">
@@ -362,15 +398,22 @@ This place is a refreshing exception.💙🤩💙"</p>
     </div>
 
     <div class="footer-follow">
-      <h2>FOLLOW US ON</h2>
-      <div class="social-icons">
-        <a href="#" class="social-icon">TikTok</a>
-        <a href="#" class="social-icon">Instagram</a>
-        <a href="#" class="social-icon">Facebook</a>
-      </div>
-    </div>
+     <div class="footer-follow">
+  <h2>FOLLOW US ON</h2>
+  <div class="social-icons">
+    <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="TikTok">
+      <i class="bi bi-tiktok" aria-hidden="true"></i>
+    </a>
+    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+      <i class="bi bi-instagram" aria-hidden="true"></i>
+    </a>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
+      <i class="bi bi-facebook" aria-hidden="true"></i>
+    </a>
+  </div>
+</div>
 
-    <div class="footer-bottom">Copyright © 2026 MiPasticciotto — Via Torino 45, Milan</div>
+    <div class="footer-bottom">Copyright © 2026 MiPasticciotto — Crocetta, Milan</div>
   </footer>
 
   <script src="./script.js"></script>
