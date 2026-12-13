@@ -97,28 +97,27 @@ Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam
         <div class="find-intro">
           <span class="story-subtitle">AT OUR CROCETTA COUNTER</span>
           <h2>What You Can Find</h2>
-          <p>
-            Before you build your custom pasticciotto, discover what comes out of our Crocetta ovens every morning: warm shortcrust classics, rich creams and jams, and morning pairings.
-          </p>
+          <p>Before you build your custom pasticciotto, discover what comes out of our Crocetta ovens every morning: warm shortcrust classics, rich creams and jams, and morning pairings.</p>
         </div>
 
         <div class="find-items">
           <div class="find-card">
-            <img src="./imgs/pasticciotto3.jpeg" alt="Warm shortcrust pasticciotti">
+            <img src="./imgs/pasticciotto6.jpeg" alt="Warm shortcrust pasticciotti">
             <h3>Warm Pasticciotti</h3>
             <p>Classic Lecce, cocoa, wholemeal honey, or gluten-free shortcrust baked fresh.</p>
           </div>
 
           <div class="find-card">
-            <img src="./imgs/pasticciotto2.jpeg" alt="Creams and jams">
+            <img src="./imgs/confettura (2).jpeg" alt="Creams and jams">
             <h3>Creams &amp; Jams</h3>
             <p>Pastry cream, pistachio, hazelnut, Nutella, dark or white chocolate, and sour cherry jam.</p>
           </div>
 
-          <div class="find-card">
-            <img src="./imgs/pasticciotto4.jpeg" alt="Morning coffee and treats">
+      <div class="find-card">
+            <img src="./imgs/caffe (2).jpeg" alt="Morning coffee and treats">
             <h3>Morning Ritual &amp; Extras</h3>
             <p>Pair your pastry with espresso or caffè leccese, or add crunchy toppings and double filling.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -129,7 +128,7 @@ Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam
         <span class="story-subtitle">CUSTOMIZE YOURS</span>
         <h2>Build Your Pasticciotto</h2>
         <p>
-          MiPasticciotto is famous in Milan because <strong>you are the pastry chef</strong>: pick your shortcrust dough, choose from 7 signature creams and jams, add a second heart or crunchy toppings, and watch your custom creation come to life.
+          MiPasticciotto is famous in Milan because <strong>you are the pastry chef</strong>: pick your shortcrust dough, choose from 7 signature creams and jams, add a second heart or crunchy toppings, and watch your custom creation come to life,and order it for in-store pickup in Crocetta.
         </p>
       </div>
 
@@ -153,6 +152,7 @@ Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam
         <!-- Colonna sinistra: Form di personalizzazione -->
         <form id="builderForm" class="builder-form">
           <div class="builder-row">
+            <span class="builder-title">BUILD YOUR PASTICCIOTTO</span>
             <label for="doughSelect">1. Pastry dough:</label>
             <select id="doughSelect">
               <option value="Classic Lecce shortcrust|2.50">Classic Lecce shortcrust (€2.50)</option>
@@ -200,7 +200,7 @@ Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam
           <button type="button" id="addToBasketBtn" class="button">Add to Basket</button>
         </form>
 
-        <!-- Colonna destra: Anteprima visiva del tuo pasticciotto + Basket -->
+  <!-- Colonna destra: Anteprima visiva del tuo pasticciotto + Basket -->
         <div class="builder-sidebar">
           <div class="preview-card">
             <span class="story-subtitle">PREVIEW</span>
@@ -210,16 +210,26 @@ Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam
             <p id="demo" class="preview-price">Current price: €2.50</p>
           </div>
 
-        <div id="basket" class="basket-box">
+          <div id="basket" class="basket-box">
             <h3>Your Basket</h3>
+            <p class="pickup-note">In-store pickup only.</p>
             <p id="basketItems">No items in basket yet.</p>
             <p id="basketTotal" class="basket-total">Total: €0.00</p>
+
+            <div class="order-details">
+              <label for="pickupName">Name</label>
+              <input type="text" id="pickupName" placeholder="Your name">
+
+              <label for="pickupEmail">Email</label>
+              <input type="email" id="pickupEmail" placeholder="name@example.com">
+            </div>
+
             <button type="button" id="orderNowBtn" class="button">Order Now</button>
             <button type="button" id="clearBasketBtn" class="button button-secondary">Clear Basket</button>
             <p id="orderMessage"></p>
           </div>
         </div>
-      </div>
+        </div>
     </section>
 
     <!-- SECTION 4: CUSTOMER REVIEWS (FULL-WIDTH HORIZONTAL SCROLLER) -->
@@ -379,6 +389,7 @@ This place is a refreshing exception.💙🤩💙"</p>
         </div>
       </div>
     </section>
+  </main>
 
   <!-- FOOTER -->
   <footer id="contact" class="site-footer">
@@ -397,21 +408,20 @@ This place is a refreshing exception.💙🤩💙"</p>
       </div>
     </div>
 
-    <div class="footer-follow">
-     <div class="footer-follow">
-  <h2>FOLLOW US ON</h2>
-  <div class="social-icons">
-    <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="TikTok">
-      <i class="bi bi-tiktok" aria-hidden="true"></i>
-    </a>
-    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
-      <i class="bi bi-instagram" aria-hidden="true"></i>
-    </a>
-    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
-      <i class="bi bi-facebook" aria-hidden="true"></i>
-    </a>
-  </div>
-</div>
+ <div class="footer-follow">
+      <h2>FOLLOW US ON</h2>
+      <div class="social-icons">
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="TikTok">
+          <i class="bi bi-tiktok" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+          <i class="bi bi-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
+          <i class="bi bi-facebook" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
 
     <div class="footer-bottom">Copyright © 2026 MiPasticciotto — Crocetta, Milan</div>
   </footer>

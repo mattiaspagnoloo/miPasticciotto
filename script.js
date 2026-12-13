@@ -129,8 +129,16 @@ function calculateCurrentPasticciotto() {
 }
 
 function addToBasket() {
-  let item = calculateCurrentPasticciotto();
-  basketTotal = basketTotal + item.price;
+  const item = calculateCurrentPasticciotto();
+  const itemsEl = document.getElementById("basketItems");
+  const totalEl = document.getElementById("basketTotal");
+  const messageEl = document.getElementById("orderMessage");
+
+  if (!item || !itemsEl || !totalEl) {
+    return;
+  }
+
+  basketTotal = Math.round((basketTotal + item.price) * 100) / 100;
 
   if (basketListText === "") {
     basketListText = "• " + item.description + " — €" + item.price.toFixed(2);
@@ -138,17 +146,63 @@ function addToBasket() {
     basketListText = basketListText + "<br>• " + item.description + " — €" + item.price.toFixed(2);
   }
 
-  document.getElementById("basketItems").innerHTML = basketListText;
-  document.getElementById("basketTotal").innerHTML = "Total: €" + basketTotal.toFixed(2);
+  itemsEl.innerHTML = basketListText;
+  totalEl.innerHTML = "Total: €" + basketTotal.toFixed(2);
+
+  if (messageEl) {
+    messageEl.innerHTML = "";
+  }
+
   setCookie("basket_total", basketTotal.toFixed(2), 7);
 }
 
 function clearBasket() {
   basketTotal = 0;
   basketListText = "";
-  document.getElementById("basketItems").innerHTML = "No items in basket yet.";
-  document.getElementById("basketTotal").innerHTML = "Total: €0.00";
+
+  const itemsEl = document.getElementById("basketItems");
+  const totalEl = document.getElementById("basketTotal");
+  const messageEl = document.getElementById("orderMessage");
+
+  if (itemsEl) {
+    itemsEl.innerHTML = "No items in basket yet.";
+  }
+  if (totalEl) {
+    totalEl.innerHTML = "Total: €0.00";
+  }
+  if (messageEl) {
+    messageEl.innerHTML = "";
+  }
+
   setCookie("basket_total", "0.00", 7);
+}
+
+function placeOrder() {
+  const nameInput = document.getElementById("pickupName");
+  const emailInput = document.getElementById("pickupEmail");
+  const messageEl = document.getElementById("orderMessage");
+
+  if (!messageEl) {
+    return;
+  }
+
+  const customerName = nameInput ? nameInput.value.trim() : "";
+  const customerEmail = emailInput ? emailInput.value.trim() : "";
+
+  if (basketTotal === 0) {
+    messageEl.innerHTML = "Your basket is empty. Add a pasticciotto first.";
+    return;
+  }
+
+  if (customerName === "" || customerEmail === "" || !customerEmail.includes("@")) {
+    messageEl.innerHTML = "Please enter your name and a valid email address so we can send confirmation.";
+    return;
+  }
+
+ messageEl.innerHTML =
+    "Done! Check your email (" + customerEmail + ") for confirmation.";
+
+  setCookie("pickup_customer_email", customerEmail, 7);
 }
 
 function subscribeNewsletter() {
@@ -171,6 +225,7 @@ const extraAlmonds = document.getElementById("extraAlmonds");
 const extraSugar = document.getElementById("extraSugar");
 const addToBasketBtn = document.getElementById("addToBasketBtn");
 const clearBasketBtn = document.getElementById("clearBasketBtn");
+const orderNowBtn = document.getElementById("orderNowBtn");
 const newsletterBtn = document.getElementById("newsletterBtn");
 
 if (doughSelect) doughSelect.addEventListener("change", calculateCurrentPasticciotto);
@@ -183,18 +238,5 @@ if (extraAlmonds) extraAlmonds.addEventListener("change", calculateCurrentPastic
 if (extraSugar) extraSugar.addEventListener("change", calculateCurrentPasticciotto);
 if (addToBasketBtn) addToBasketBtn.addEventListener("click", addToBasket);
 if (clearBasketBtn) clearBasketBtn.addEventListener("click", clearBasket);
+if (orderNowBtn) orderNowBtn.addEventListener("click", placeOrder);
 if (newsletterBtn) newsletterBtn.addEventListener("click", subscribeNewsletter);
-
-function placeOrder() {
-  if (basketTotal === 0) {
-    document.getElementById("orderMessage").innerHTML = "Your basket is empty. Add a pasticciotto first.";
-  } else {
-    document.getElementById("orderMessage").innerHTML = "Order ready for pickup in Crocetta";
-    setCookie("last_order_total", basketTotal.toFixed(2), 7);
-  }
-}
-
-const orderNowBtn = document.getElementById("orderNowBtn");
-if (orderNowBtn) {
-  orderNowBtn.addEventListener("click", placeOrder);
-}

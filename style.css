@@ -390,6 +390,16 @@ a {
 }
 
 /* SECTION 3: BUILD YOURS & LIVE PREVIEW & BASKET */
+.builder-title {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b46a3c; /* o il colore accento del tuo tema */
+  margin-bottom: 8px;
+}
+
 .builder-section {
   padding: 60px 30px;
   background-color: var(--second-color);
