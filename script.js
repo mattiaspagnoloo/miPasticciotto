@@ -36,6 +36,13 @@ setInterval(function () {
   changeSlide(1);
 }, 4000);
 
+function scrollReviews(direction) {
+  const track = document.getElementById("reviewsTrack");
+  if (track) {
+    track.scrollLeft = track.scrollLeft + (direction * 360);
+  }
+}
+
 function setCookie(cookie_name, cookie_value, cookie_validity_in_days) {
   document.cookie = cookie_name + "=" + cookie_value + "; max-age=" + (cookie_validity_in_days * 86400) + "; path=/";
 }
@@ -74,29 +81,49 @@ function calculateCurrentPasticciotto() {
   let secondFillingPrice = parseFloat(secondFillingParts[1]);
 
   let totalPrice = doughPrice + fillingPrice + secondFillingPrice;
-  let description = doughName + " + " + fillingName;
+  let baseTitle = doughName + " + " + fillingName;
+  let extrasList = [];
 
   if (secondFillingName !== "None") {
-    description = description + " + " + secondFillingName;
+    extrasList.push(secondFillingName);
   }
   if (document.getElementById("extraCoconut").checked) {
     totalPrice = totalPrice + 0.50;
-    description = description + " + Coconut flakes";
+    extrasList.push("Coconut flakes");
   }
   if (document.getElementById("extraSmarties").checked) {
     totalPrice = totalPrice + 0.60;
-    description = description + " + Smarties";
+    extrasList.push("Smarties");
   }
   if (document.getElementById("extraDouble").checked) {
     totalPrice = totalPrice + 1.00;
-    description = description + " + Extra double filling";
+    extrasList.push("Extra double filling");
+  }
+  if (document.getElementById("extraAlmonds").checked) {
+    totalPrice = totalPrice + 0.60;
+    extrasList.push("Roasted almonds");
+  }
+  if (document.getElementById("extraSugar").checked) {
+    totalPrice = totalPrice + 0.20;
+    extrasList.push("Cinnamon & icing sugar");
   }
 
-  let summaryText = "Current price: €" + totalPrice.toFixed(2) + " — " + description;
-  document.getElementById("demo").innerHTML = summaryText;
+  let extrasText = "No extra toppings selected";
+  if (extrasList.length > 0) {
+    extrasText = "Extras: " + extrasList.join(", ");
+  }
+
+  document.getElementById("previewTitle").innerHTML = baseTitle;
+  document.getElementById("previewExtras").innerHTML = extrasText;
+  document.getElementById("demo").innerHTML = "Current price: €" + totalPrice.toFixed(2);
+
+  let fullDescription = baseTitle;
+  if (extrasList.length > 0) {
+    fullDescription = fullDescription + " (" + extrasList.join(", ") + ")";
+  }
 
   return {
-    description: description,
+    description: fullDescription,
     price: totalPrice
   };
 }
@@ -106,14 +133,22 @@ function addToBasket() {
   basketTotal = basketTotal + item.price;
 
   if (basketListText === "") {
-    basketListText = item.description + " (€" + item.price.toFixed(2) + ")";
+    basketListText = "• " + item.description + " — €" + item.price.toFixed(2);
   } else {
-    basketListText = basketListText + " | " + item.description + " (€" + item.price.toFixed(2) + ")";
+    basketListText = basketListText + "<br>• " + item.description + " — €" + item.price.toFixed(2);
   }
 
   document.getElementById("basketItems").innerHTML = basketListText;
   document.getElementById("basketTotal").innerHTML = "Total: €" + basketTotal.toFixed(2);
   setCookie("basket_total", basketTotal.toFixed(2), 7);
+}
+
+function clearBasket() {
+  basketTotal = 0;
+  basketListText = "";
+  document.getElementById("basketItems").innerHTML = "No items in basket yet.";
+  document.getElementById("basketTotal").innerHTML = "Total: €0.00";
+  setCookie("basket_total", "0.00", 7);
 }
 
 function subscribeNewsletter() {
@@ -132,7 +167,10 @@ const secondFillingSelect = document.getElementById("secondFillingSelect");
 const extraCoconut = document.getElementById("extraCoconut");
 const extraSmarties = document.getElementById("extraSmarties");
 const extraDouble = document.getElementById("extraDouble");
+const extraAlmonds = document.getElementById("extraAlmonds");
+const extraSugar = document.getElementById("extraSugar");
 const addToBasketBtn = document.getElementById("addToBasketBtn");
+const clearBasketBtn = document.getElementById("clearBasketBtn");
 const newsletterBtn = document.getElementById("newsletterBtn");
 
 if (doughSelect) doughSelect.addEventListener("change", calculateCurrentPasticciotto);
@@ -141,5 +179,8 @@ if (secondFillingSelect) secondFillingSelect.addEventListener("change", calculat
 if (extraCoconut) extraCoconut.addEventListener("change", calculateCurrentPasticciotto);
 if (extraSmarties) extraSmarties.addEventListener("change", calculateCurrentPasticciotto);
 if (extraDouble) extraDouble.addEventListener("change", calculateCurrentPasticciotto);
+if (extraAlmonds) extraAlmonds.addEventListener("change", calculateCurrentPasticciotto);
+if (extraSugar) extraSugar.addEventListener("change", calculateCurrentPasticciotto);
 if (addToBasketBtn) addToBasketBtn.addEventListener("click", addToBasket);
+if (clearBasketBtn) clearBasketBtn.addEventListener("click", clearBasket);
 if (newsletterBtn) newsletterBtn.addEventListener("click", subscribeNewsletter);

@@ -22,6 +22,7 @@
       <li class="link"><a href="#story">Our Story</a></li>
       <li class="link"><a href="#builder">Build Yours</a></li>
       <li class="link"><a href="#basket">Basket</a></li>
+      <li class="link"><a href="#reviews">Reviews</a></li>
       <li class="link"><a href="#visit">Visit Us</a></li>
       <li class="link mobile-only"><a href="#contact">Contact</a></li>
     </ul>
@@ -32,23 +33,25 @@
   </nav>
 
   <main>
+    <!-- SECTION 1: HERO -->
     <section id="hero" class="hero-section">
       <video class="hero-video" autoplay muted loop playsinline poster="./imgs/pasticciotto_sfondo1.jpg">
-        <source src="./imgs/Pasticciotto_hero.mp4" type="video/mp4">
+        <source src="./imgs/pasticciotto1.3.mp4" type="video/mp4">
       </video>
 
       <div class="hero-overlay"></div>
 
       <div class="text">
-        <h1>Crafted in and for Milan</h1>
-        <p>Warm shortcrust pastry, rich fillings, and morning coffee crafted from the warmth of Salento.</p>
+        <h1>MiPasticciotto</h1>
+        <p>Warm Crust. Velvety Heart. Pure Salento in Milan.</p>
+        <p>Every morning since 1950, our family recipe meets your favorite fillings baked fresh to order.</p>
         <a href="#builder" class="hero-btn">Create Your Pasticciotto</a>
       </div>
     </section>
 
     <div class="stripe-divider">
       <div class="marquee-track">
-        <span>✦ AUTHENTIC LECCE RECIPE SINCE 1958 ✦ BAKED FRESH DAILY ✦ SHORTCRUST & CUSTARD ✦ FROM SALENTO TO MILAN ✦ AUTHENTIC LECCE RECIPE SINCE 1958 ✦ BAKED FRESH DAILY ✦</span>
+        <span>✦ MIPASTICCIOTTO ✦ MIPASTICCIOTTO ✦ MIPASTICCIOTTO ✦ MIPASTICCIOTTO ✦ MIPASTICCIOTTO ✦ MIPASTICCIOTTO </span>
       </div>
     </div>
 
@@ -59,11 +62,13 @@
         <!-- Sinistra: Foto che scorrono -->
         <div class="story-slider">
           <div class="slides-wrapper" id="storySlides">
-            <img src="./imgs/pasticciotto3.jpeg" class="slide active" alt="Pasticciotto">
-            <img src="./imgs/puglia- Italy _3.jfif" class="slide" alt="Puglia">
-            <img src="./imgs/pasticciotto2.jpeg" class="slide" alt="Pasticciotto">
+            <img src="./imgs/pasticciotto12.jpeg" class="slide" alt="1">
+            <img src="./imgs/pasticciotto13.jpeg" class="slide" alt="2">
+            <img src="./imgs/pasticciotto14.jpeg" class="slide active" alt="3">
+            <img src="./imgs/pasticciotto15.jpeg" class="slide active" alt="4">
+            <img src="./imgs/pasticciotto16.jpeg" class="slide active" alt="5">
+            <img src="./imgs/pasticciotto5.jpeg" class="slide active" alt="6">
           </div>
-          <!-- Frecce per scorrere manualmente -->
           <button type="button" class="slider-btn prev" onclick="changeSlide(-1)" aria-label="Previous photo">&#10094;</button>
           <button type="button" class="slider-btn next" onclick="changeSlide(1)" aria-label="Next photo">&#10095;</button>
         </div>
@@ -71,60 +76,303 @@
         <!-- Destra: Storytelling Recipe from 1958 -->
         <div class="story-text">
           <span class="story-subtitle">OUR HERITAGE</span>
-          <h2>Original Recipe from 1958</h2>
+          <h2>A Family Recipe That Traveled North</h2>
           <p>
-            Every MiPasticciotto starts with a closely guarded family recipe born in a small pastry workshop in Lecce back in 1958.
+           Passed down through generations in Lecce, our recipe relies on honest proportions, slow baking, and a shortcrust that stays crisp and fragrant from the first bite to the last.
           </p>
           <p>
-            Crisp, golden shortcrust pastry baked until slightly caramelized on top, hugging a heart of velvety, warm pastry cream. Today, we bring that exact Salento morning ritual to the heart of Milan—ready to be enjoyed classic or customized your way.
+           Inside, a warm, spoon-soft heart waiting to surprise you. We brought this Salento morning classic to Milan so you can savor tradition, or experiment with new combinations.
           </p>
-          <div class="story-badges">
-          </div>
         </div>
 
       </div>
+    </section>
 
+    <!-- SECTION 3: BUILD YOUR PASTICCIOTTO + LIVE PREVIEW + BASKET -->
+    <section id="builder" class="builder-section">
+      <div class="builder-header">
+        <span class="story-subtitle">CUSTOMIZE YOURS</span>
+        <h2>Build Your Pasticciotto</h2>
+        <p>
+          MiPasticciotto is famous in Milan because <strong>you are the pastry chef</strong>: pick your shortcrust dough, choose from 7 signature creams and jams, add a second heart or crunchy toppings, and watch your custom creation come to life.
+        </p>
+      </div>
 
-    <!-- REVIEWS -->
+      <!-- Piccola galleria degli ingredienti / confetture -->
+      <div class="ingredients-strip">
+        <div class="ingredient-card">
+          <img src="./imgs/pasticciotto_choco.webp" alt="Cocoa Chocolate Pasticciotto">
+          <span>Cocoa Chocolate</span>
+        </div>
+        <div class="ingredient-card">
+          <img src="./imgs/pasticciotto_pistachio.webp" alt="Gluten Free Pistachio">
+          <span>Gluten Free Pistachio</span>
+        </div>
+        <div class="ingredient-card">
+          <img src="./imgs/pasticciotto_jam.webp" alt="Sour Cherry Jam">
+          <span>Puglia Sour Cherry Jam</span>
+        </div>
+      </div>
+
+      <div class="builder-layout">
+        <!-- Colonna sinistra: Form di personalizzazione -->
+        <form id="builderForm" class="builder-form">
+          <div class="builder-row">
+            <label for="doughSelect">1. Pastry dough:</label>
+            <select id="doughSelect">
+              <option value="Classic Lecce shortcrust|2.50">Classic Lecce shortcrust (€2.50)</option>
+              <option value="Gluten-free shortcrust|3.00">Gluten-free shortcrust (€3.00)</option>
+              <option value="Cocoa shortcrust|2.80">Cocoa shortcrust (€2.80)</option>
+              <option value="Wholemeal honey shortcrust|2.80">Wholemeal honey shortcrust (€2.80)</option>
+            </select>
+          </div>
+
+          <div class="builder-row">
+            <label for="fillingSelect">2. Main filling:</label>
+            <select id="fillingSelect">
+              <option value="Pastry cream|0.00">Pastry cream (+€0.00)</option>
+              <option value="Nutella cream|0.70">Nutella cream (+€0.70)</option>
+              <option value="Pistachio cream|0.80">Pistachio cream (+€0.80)</option>
+              <option value="Hazelnut cream|0.70">Hazelnut cream (+€0.70)</option>
+              <option value="Sour cherry jam|0.50">Sour cherry jam (+€0.50)</option>
+              <option value="Dark chocolate cream|0.60">Dark chocolate cream (+€0.60)</option>
+              <option value="White chocolate cream|0.60">White chocolate cream (+€0.60)</option>
+            </select>
+          </div>
+
+          <div class="builder-row">
+            <label for="secondFillingSelect">3. Second filling (optional):</label>
+            <select id="secondFillingSelect">
+              <option value="None|0.00">None (+€0.00)</option>
+              <option value="Double filling - Pastry cream|0.90">Double filling - Pastry cream (+€0.90)</option>
+              <option value="Double filling - Pistachio cream|1.10">Double filling - Pistachio cream (+€1.10)</option>
+              <option value="Double filling - Hazelnut cream|1.00">Double filling - Hazelnut cream (+€1.00)</option>
+              <option value="Double filling - Sour cherry jam|0.80">Double filling - Sour cherry jam (+€0.80)</option>
+            </select>
+          </div>
+
+          <div class="builder-row">
+            <label>4. Extra toppings:</label>
+            <div class="builder-extras">
+              <label><input type="checkbox" id="extraCoconut" value="0.50"> Coconut flakes (+€0.50)</label>
+              <label><input type="checkbox" id="extraSmarties" value="0.60"> Smarties (+€0.60)</label>
+              <label><input type="checkbox" id="extraDouble" value="1.00"> Extra double filling (+€1.00)</label>
+              <label><input type="checkbox" id="extraAlmonds" value="0.60"> Roasted almonds (+€0.60)</label>
+              <label><input type="checkbox" id="extraSugar" value="0.20"> Cinnamon &amp; icing sugar (+€0.20)</label>
+            </div>
+          </div>
+
+          <button type="button" id="addToBasketBtn" class="button">Add to Basket</button>
+        </form>
+
+        <!-- Colonna destra: Anteprima visiva del tuo pasticciotto + Basket -->
+        <div class="builder-sidebar">
+          <div class="preview-card">
+            <span class="story-subtitle">LIVE PREVIEW</span>
+            <img id="previewImage" src="./imgs/pasticciotto4.jpeg" alt="Your custom pasticciotto preview">
+            <h3 id="previewTitle">Classic Lecce shortcrust + Pastry cream</h3>
+            <p id="previewExtras">No extra toppings selected</p>
+            <p id="demo" class="preview-price">Current price: €2.50</p>
+          </div>
+
+          <div id="basket" class="basket-box">
+            <h3>Your Basket</h3>
+            <p id="basketItems">No items in basket yet.</p>
+            <p id="basketTotal" class="basket-total">Total: €0.00</p>
+            <button type="button" id="clearBasketBtn" class="button button-secondary">Clear Basket</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CUSTOMER REVIEWS (FULL-WIDTH HORIZONTAL SCROLLER) -->
     <section id="reviews" class="reviews-section">
-      <h2>Customer Reviews</h2>
-      <div class="reviews-list">
+      <div class="reviews-header">
+        <span class="story-subtitle">COMMUNITY LOVE</span>
+        <h2>What Milan Says About Us</h2>
+        <p>Swipe or use the arrows to explore real feedback and photos shared by our guests around Milan, capturing their favorite dough and filling combinations, morning coffee moments, and little tastes of Salento.</p>
+      </div>
+
+      <div class="reviews-controls">
+        <button type="button" class="review-arrow" onclick="scrollReviews(-1)" aria-label="Scroll left">&#10094;</button>
+        <button type="button" class="review-arrow" onclick="scrollReviews(1)" aria-label="Scroll right">&#10095;</button>
+      </div>
+
+      <div class="reviews-track" id="reviewsTrack">
+        <!-- Review 1 -->
         <article class="review-card">
-          <h3>Giulia M.</h3>
-          <p>"Warm pastry crust and rich custard right in Milan. Feels like a morning stop in Lecce."</p>
+          <div class="review-user">
+            <img src="./imgs/linh.png" alt="Linh T.P." class="review-avatar">
+            <div>
+              <h3>Linh T.P.</h3>
+              <span>★★★★★ · Milan</span>
+            </div>
+          </div>
+          <p>"If you want to taste the best pasticciotto in the city, look no further. 
+            Delicious products. Highly recommended if you are in Milan! 💯💯💯💯💯💯💯💯"</p>
+          <img src="./imgs/pasticciotto3.jpeg" alt="Linh pasticciotto photo" class="review-photo">
         </article>
+
+        <!-- Review 2 -->
         <article class="review-card">
-          <h3>Marco R.</h3>
-          <p>"Loved building my own pasticciotto with pistachio cream and coconut flakes."</p>
+          <div class="review-user">
+            <img src="./imgs/vincenzo.jpeg" alt="Vincenzo C." class="review-avatar">
+            <div>
+              <h3>Vincenzo C.</h3>
+              <span>★★★★★ · Lecce native</span>
+            </div>
+          </div>
+          <p>"Simply excellent, visited today with friends and we had the gianduja, pistachio and classic cream pasticciotto warm shortcrust, rich filling, and that unmistakable Lecce flavor right in Milan. 
+            Prices are super honest for the quality and generous portions you are getting! 
+            Even the toilet was spotless and very clean, which always says a lot about a place. 
+            Super recommended for anyone craving a real pasticciotto!!!!"</p>
         </article>
+
+        <!-- Review 3 -->
         <article class="review-card">
-          <h3>Elena B.</h3>
-          <p>"Great option for gluten-free shortcrust without losing the traditional flavor."</p>
+          <div class="review-user">
+            <img src="./imgs/giulia.jpeg" alt="Giulia G." class="review-avatar">
+            <div>
+              <h3>Giulia G.</h3>
+              <span>★★★★★ · Porta Venezia</span>
+            </div>
+          </div>
+          <p>"Everything is excellent! It's been years I live in Milan, but having a taste of these yummy pasticciottos made me remember my big times in my hometown Lecce. Just heaven."</p>
+          <img src="./imgs/puglia- Italy _3.jfif" alt="Giulia pasticciotto photo" class="review-photo">
+        </article>
+
+        <!-- Review 4 -->
+        <article class="review-card">
+          <div class="review-user">
+            <img src="./imgs/diletta.jpeg" alt="Diletta S." class="review-avatar">
+            <div>
+              <h3>Diletta S.</h3>
+              <span>★★★★★ · Porta Romana</span>
+            </div>
+          </div>
+          <p>"The gluten-free shortcrust with dark chocolate cream is unbelievable, warm, crumbly, and never dry. Best morning coffee stop near Duomo☕🥐."</p>
+          <img src="./imgs/pasticciotto7.jpg" alt="Diletta pasticciotto photo" class="review-photo">
+        </article>
+
+        <!-- Review 5 -->
+        <article class="review-card">
+          <div class="review-user">
+            <img src="./imgs/Martina.png" alt="Martina R." class="review-avatar">
+            <div>
+              <h3>Martina R.</h3>
+              <span>★★★★★ · Solari</span>
+            </div>
+          </div>
+          <p>"If you want to taste the best pasticciotto in the city, look no further. Delicious products. Highly recommended if you are in Milan!"</p>
+          <img src="./imgs/martina2.jpeg" alt="Martina pasticciotto photo" class="review-photo">
+        </article>
+
+        <!-- Review 6 -->
+        <article class="review-card">
+          <div class="review-user">
+            <img src="./imgs/jacob.jfif" alt="Jacob E." class="review-avatar">
+            <div>
+              <h3>Jacob E.</h3>
+              <span>★★★★★ · NYC</span>
+            </div>
+          </div>
+          <p>"MiPasticciotto is, without a doubt, my absolute favourite place.
+            Everything they make is genuinely high quality. 
+One of the things I appreciate most is that their prices are still proportionate to what they offer. 
+Unfortunately, it’s becoming increasingly common in Milan to find places charging premium prices without delivering the quality or service to justify them. 
+This place is a refreshing exception.💙🤩💙"</p>
+        </article>
+
+        <!-- Review 7 -->
+        <article class="review-card">
+          <div class="review-user">
+            <img src="./imgs/luciano.png" alt="Luciano S." class="review-avatar">
+            <div>
+              <h3>Luciano S.</h3>
+              <span>★★★★★ · Apulia</span>
+            </div>
+          </div>
+          <p>"Amazing pasticiotto. Very good coffee and good ice cream as well. Everything was so good that we ended up picking up a few extra boxes to take home.
+            The place looks nice and the staff is friendly. ✨"</p>
+          <img src="./imgs/pasticciotto8.jpg" alt="Luciano pasticciotto photo" class="review-photo">
         </article>
       </div>
     </section>
 
-    <!-- VISIT US & NEWSLETTER -->
+    <!-- SECTION 5: VISIT US & FIND YOUR PASTICCIOTTO -->
     <section id="visit" class="visit-section">
-      <h2>Visit Us & Find Your Pasticciotto</h2>
-      <p>Come discover our warm pasticciotti in Milan and sign up for fresh oven updates.</p>
-
-      <div class="visit-gallery">
-        <img src="./imgs/pasticciotto_sfondo1.jpg" alt="MiPasticciotto counter">
-        <img src="./imgs/pasticciotto2.jpeg" alt="Fresh pasticciotti">
-        <img src="./imgs/pasticciotto3.jpeg" alt="Pasticciotto detail">
+      <div class="visit-header">
+        <span class="story-subtitle">FIND YOUR PASTICCIOTTO</span>
+        <h2>Visit Us in Milan</h2>
+        <p>Come taste our warm pasticciotti straight from the oven and sign up for fresh batch alerts.</p>
       </div>
 
-      <form id="newsletterForm" class="newsletter-form">
-        <label for="emailInput">Newsletter email:</label>
-        <input type="text" id="emailInput" placeholder="your.name@email.com">
-        <button type="button" id="newsletterBtn" class="button">Subscribe</button>
-      </form>
-      <p id="newsletterMessage"></p>
+      <div class="visit-layout">
+        <!-- Info luogo + come arrivare -->
+        <div class="visit-info">
+          <h3>MiPasticciotto — Flagship Bakery</h3>
+          <p><strong>Address:</strong> Via Torino 45, 20123 Milano (MI)</p>
+          <p><strong>Opening Hours:</strong> Mon–Sun, 07:30 – 20:00</p>
+
+          <h4>How to reach us</h4>
+          <ul class="directions-list">
+            <li><strong>Metro M1 / M3:</strong> Get off at <em>Duomo</em> (3 minutes walk along Via Torino).</li>
+            <li><strong>Metro M2:</strong> Get off at <em>Sant'Ambrogio</em> (8 minutes walk).</li>
+            <li><strong>Tram:</strong> Lines 2, 3, and 14 — stop <em>Via Torino / Via Palla</em> right in front of the shop.</li>
+          </ul>
+
+          <form id="newsletterForm" class="newsletter-form">
+            <label for="emailInput">Subscribe to our newsletter:</label>
+            <input type="text" id="emailInput" placeholder="your.name@email.com">
+            <button type="button" id="newsletterBtn" class="button">Subscribe</button>
+          </form>
+          <p id="newsletterMessage"></p>
+        </div>
+
+        <!-- Foto posizione / mappa + foto locale -->
+        <div class="visit-media">
+          <div class="map-card">
+            <img src="./imgs/mappa_milano.jpg" alt="Map location of MiPasticciotto in Via Torino 45, Milan">
+            <span>📍 Via Torino 45, Milan — 3 min from Piazza del Duomo</span>
+          </div>
+          <div class="visit-gallery">
+            <img src="./imgs/pasticciotto_sfondo1.jpg" alt="MiPasticciotto counter">
+            <img src="./imgs/pasticciotto2.jpeg" alt="Fresh pasticciotti">
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-   <script src="./script.js"></script>
+  <!-- FOOTER -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h2><a href="#story">Our Story</a></h2>
+      </div>
+      <div class="footer-column">
+        <h2><a href="#builder">Build Yours</a></h2>
+      </div>
+      <div class="footer-column">
+        <h2><a href="#basket">Basket</a></h2>
+      </div>
+      <div class="footer-column">
+        <h2><a href="#visit">Visit Us</a></h2>
+      </div>
+    </div>
 
+    <div class="footer-follow">
+      <h2>FOLLOW US ON</h2>
+      <div class="social-icons">
+        <a href="#" class="social-icon">TikTok</a>
+        <a href="#" class="social-icon">Instagram</a>
+        <a href="#" class="social-icon">Facebook</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">Copyright © 2026 MiPasticciotto — Via Torino 45, Milan</div>
+  </footer>
+
+  <script src="./script.js"></script>
 </body>
 </html>
