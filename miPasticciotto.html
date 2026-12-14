@@ -20,6 +20,7 @@
 
     <ul class="nav__links" id="navLinks">
       <li class="link"><a href="#story">Our Story</a></li>
+      <li class="link"><a href="#find">What You Can Find</a></li>
       <li class="link"><a href="#builder">Build Yours</a></li>
       <li class="link"><a href="#basket">Basket</a></li>
       <li class="link"><a href="#reviews">Reviews</a></li>
@@ -51,19 +52,19 @@
 
     <div class="stripe-divider">
       <div class="marquee-track">
-        <span> ✦ MiPasticciotto ✦ from Salento, with love 
+        <span>✦ MiPasticciotto ✦ from Salento, with love 
           ✦ MiPasticciotto ✦ from Salento, with love 
           ✦ MiPasticciotto ✦ from Salento, with love 
           ✦ MiPasticciotto ✦ from Salento, with love
-        ✦ MiPasticciotto ✦ from Salento, with love </span>
+          ✦ MiPasticciotto ✦ from Salento, with love </span>
       </div>
     </div>
 
-    <!-- SECTION 2: RECIPE FROM 1958 & SLIDER -->
+    <!-- SECTION 2: OUR HERITAGE -->
     <section id="story" class="story-section">
       <div class="story-container">
 
-        <!-- Sinistra: Foto che scorrono -->
+        <!-- Sinistra: Sliding photos -->
         <div class="story-slider">
           <div class="slides-wrapper" id="storySlides">
             <img src="./imgs/pasticciotto12.jpeg" class="slide" alt="1">
@@ -77,21 +78,19 @@
           <button type="button" class="slider-btn next" onclick="changeSlide(1)" aria-label="Next photo">&#10095;</button>
         </div>
 
-        <!-- Destra: Storytelling Recipe from 1958 -->
+        <!-- Destra: Storytelling Recipe -->
         <div class="story-text">
           <span class="story-subtitle">OUR HERITAGE</span>
           <h2>A Family Recipe That Traveled North</h2>
-          <p>
-Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam, and sweet cravings to share from morning coffee to afternoon breaks, every bite brings the warmth of a classic Salento pastry shop into your day.          </p>
-          <p>
-           Born in a small family workshop in Lecce and now part of everyday life in Crocetta, Milan, every pasticciotto is baked fresh so you can enjoy the timeless original or customize every detail to your own taste.
+          <p>Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam, and sweet cravings to share from morning coffee to afternoon breaks, every bite brings the warmth of a classic Salento pastry shop into your day.          </p>
+          <p>Born in a small family workshop in Lecce and now part of everyday life in Crocetta, Milan, every pasticciotto is baked fresh so you can enjoy the timeless original or customize every detail to your own taste.
           </p>
         </div>
 
       </div>
     </section>
 
-<!-- SECTION 2B: WHAT YOU CAN FIND -->
+<!-- SECTION 3: WHAT YOU CAN FIND -->
     <section id="find" class="find-section">
       <div class="find-box">
         <div class="find-intro">
@@ -122,7 +121,7 @@ Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam
       </div>
     </section>
 
-    <!-- SECTION 3: BUILD YOUR PASTICCIOTTO + LIVE PREVIEW + BASKET -->
+    <!-- SECTION 4: BUILD YOUR PASTICCIOTTO + LIVE PREVIEW + BASKET -->
     <section id="builder" class="builder-section">
       <div class="builder-header">
         <span class="story-subtitle">CUSTOMIZE YOURS</span>
@@ -132,7 +131,7 @@ Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam
         </p>
       </div>
 
-      <!-- Piccola galleria degli ingredienti / confetture -->
+      <!-- Ingredients gallery + confitures -->
       <div class="ingredients-strip">
         <div class="ingredient-card">
           <img src="./imgs/pasticciotto_choco.webp" alt="Cocoa Chocolate Pasticciotto">
@@ -149,7 +148,7 @@ Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam
       </div>
 
       <div class="builder-layout">
-        <!-- Colonna sinistra: Form di personalizzazione -->
+        <!-- Left column: personalization form -->
         <form id="builderForm" class="builder-form">
           <div class="builder-row">
             <span class="builder-title">BUILD YOUR PASTICCIOTTO</span>
@@ -200,7 +199,7 @@ Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam
           <button type="button" id="addToBasketBtn" class="button">Add to Basket</button>
         </form>
 
-  <!-- Colonna destra: Anteprima visiva del tuo pasticciotto + Basket -->
+  <!-- Right column: Live preview of your pasticciotto + Basket -->
         <div class="builder-sidebar">
           <div class="preview-card">
             <span class="story-subtitle">PREVIEW</span>
@@ -232,7 +231,7 @@ Crisp golden shortcrust, warm pastry cream, pistachio, hazelnut, sour cherry jam
         </div>
     </section>
 
-    <!-- SECTION 4: CUSTOMER REVIEWS (FULL-WIDTH HORIZONTAL SCROLLER) -->
+    <!-- SECTION 5: Customer Reviews -->
     <section id="reviews" class="reviews-section">
       <div class="reviews-header">
         <span class="story-subtitle">COMMUNITY LOVE</span>
@@ -346,7 +345,7 @@ This place is a refreshing exception.💙🤩💙"</p>
       </div>
     </section>
 
-  <!-- SECTION 5: VISIT US & NEWSLETTER -->
+  <!-- SECTION 6: VISIT US & NEWSLETTER -->
     <section id="visit" class="visit-section">
       <div class="visit-header">
         <span class="story-subtitle">FIND YOUR PASTICCIOTTO</span>
@@ -355,7 +354,7 @@ This place is a refreshing exception.💙🤩💙"</p>
       </div>
 
       <div class="visit-layout">
-        <!-- Colonna sinistra: indirizzo, mezzi e newsletter -->
+        <!-- Left column: address, transportation, and newsletter -->
         <div class="visit-info">
           <h3>MiPasticciotto, a Bakery in Crocetta</h3>
           <p><strong>Address:</strong> Corso di Porta Romana 92 (Crocetta), 20122 Milano (MI)</p>
@@ -376,7 +375,7 @@ This place is a refreshing exception.💙🤩💙"</p>
           <p id="newsletterMessage"></p>
         </div>
 
-        <!-- Colonna destra: foto posizione / mappa e foto locale -->
+        <!-- Right column: position photo / map and local photos -->
         <div class="visit-media">
           <div class="map-card">
             <img src="./imgs/crocetta_mappa.jpeg" alt="Location of MiPasticciotto in Crocetta, Milan">
