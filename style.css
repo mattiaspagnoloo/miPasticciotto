@@ -766,6 +766,36 @@ select {
   margin-top: 12px;
 }
 
+.pickup-note {
+  font-size: 0.9rem;
+  color: var(--link-color);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.order-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.order-details label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.builder-row select,
+.newsletter-form input,
+.order-details input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--text-color);
+  border-radius: 8px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
 /* FOOTER */
 .site-footer {
   background-color: var(--text-color);
@@ -806,7 +836,8 @@ select {
 .social-icons {
   display: flex;
   justify-content: center;
-  gap: 18px;
+  align-items: center;
+  gap: 14px;
   margin-bottom: 20px;
 }
 
