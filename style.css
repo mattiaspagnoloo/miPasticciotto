@@ -18,15 +18,15 @@ html {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  color: var(--text-color);
-  background-color: var(--background-color);
-  line-height: 1.5;
+  font-family: "EB Garamond", serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "wdth" 100;
 }
 
-a {
-  color: var(--link-color);
-  text-decoration: none;
+button,
+input,
+select {
+  font-family: inherit;
 }
 
 /* NAVBAR */
