@@ -5,8 +5,3 @@ Designed as a warm, accessible single-page experience, the website introduces vi
 
 Beyond showcasing the product, MiPasticciotto aims to bridge regional craftsmanship and urban convenience through a clear, user-centered digital flow. 
 By combining storytelling, community reviews, practical directions to the Crocetta store, and a straightforward in-store pickup simulation, the project creates an engaging and reliable touchpoint that makes traditional Salento flavors feel immediate, personal, and easy to experience in Milan.
-
----
-
-**Author:** Mattia Spagnolo (Student ID: `98528A`)  
-**Course:** Web Communication — Università degli Studi di Milano
