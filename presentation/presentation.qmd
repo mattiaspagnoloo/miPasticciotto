@@ -1,0 +1,140 @@
+---
+title: "MiPasticciotto"
+subtitle: "Warm Crust. Velvety Heart. Pure Salento in Milan. — Web Communication Project"
+author: "Mattia Spagnolo · Student ID: 98528A"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: slide
+    background-color: "#fbf3e8"
+    mainfont: "Source Serif 4"
+---
+
+## MiPasticciotto
+
+### Lecce Heritage & Custom Pasticciotti in Crocetta, Milan
+
+Web Communication Project Presentation  
+Mattia Spagnolo · Student ID: 98528A
+
+![](../imgs/navbar.png){width="850px" fig-align="center"}
+
+::: {.notes}
+Pitch opening: introduce MiPasticciotto as a neighborhood pastry concept in Crocetta, Milan, bringing Lecce's pasticciotto tradition together with an interactive customization experience.
+:::
+
+---
+
+## Project Overview
+
+**MiPasticciotto** brings the tradition of the Salento *pasticciotto* to **Crocetta, in Milan**, combining **authentic flavors** with a **customizable pastry experience**:
+
+- **Single-page experience**: focused landing page, not a complex e-commerce platform
+- **Core concept**: *"You are the pastry chef"* — build your own pasticciotto step by step
+- **Clear fulfillment**: explicit **in-store pickup** simulation in Crocetta
+
+![](../imgs/vetrina.png){width="360px"}
+
+::: {.notes}
+Explain why it's a focused single-page landing page with in-store pickup in Crocetta rather than a full shipping e-commerce store.
+:::
+
+---
+
+## Mission, Vision & Values
+
+Principles guiding both brand identity and technical choices:
+
+- **Mission**: bring warm, authentic Salento pastry culture into everyday life in Milan
+- **Vision**: focused specialization around one iconic product with rich fillings and doughs
+- **Values**:
+  - *Artisan heritage over mass standardization*
+  - *Clarity and user control over checkout friction*
+  - *Warmth and human presence in the neighborhood*
+
+---
+
+## Target Users
+
+Designed for a diverse local and international audience in Milan:
+
+- **Lecce & Puglia natives in Milan**, looking for an authentic taste of home
+- **Crocetta locals, students, and workers** seeking a morning or afternoon sweet break
+- **Curious food lovers & visitors** discovering Lecce pastry for the first time
+- **Guests with specific preferences** (e.g., gluten-free dough, cream/jam pairings, extra toppings)
+
+---
+
+## Website Structure
+
+Built as a continuous single-page layout with anchor navigation:
+
+1. **Navbar & Hero**: fixed navigation bar, brand identity, and immediate call-to-action
+2. **Our Story & What You Can Find**: Salento heritage adapted to Milan and daily counter highlights
+3. **Build Your Pasticciotto & Basket**: interactive configurator, live preview/price, and pickup confirmation
+4. **Customer Reviews & Visit Us**: horizontal review scroller, Crocetta address, transit info, newsletter, and footer
+
+![](../imgs/navbar.png){width="850px"}
+
+---
+
+## Hero Section & Call to Action Design
+
+Visual hierarchy and primary actions guide the user from first impression to customization:
+
+- **Hero section**: full-width video background with dark overlay for text contrast and readability
+- **Primary CTA**: *"Create Your Pasticciotto"* leads directly to the interactive builder
+- **Interactive CTAs**: clear visual feedback on hover/tap for *Add to Basket*, *Order Now*, and *Subscribe*
+- **Responsive navbar**: collapses into a mobile hamburger menu on smaller screens
+
+---
+
+## Technologies & Interactivity
+
+Web technologies chosen for clarity, responsiveness, and lightweight interactivity:
+
+- **HTML5 & CSS3**: semantic structure, CSS variables, Flexbox, media queries, and *Source Serif 4*
+- **Bootstrap Icons**: clean UI and social iconography
+- **Vanilla JavaScript**: live price/preview updates, basket & pickup validation, slideshow, and review scroller
+- **Browser Cookies**: `setCookie` and `getCookie` for lightweight client-side state
+
+![](../imgs/technology.png){width="540px"}
+
+---
+
+## Challenges & Lessons Learnt
+
+Attention to structural and interactive details proved essential during testing:
+
+- **HTML & CSS Precision**: closing tags properly and keeping layout/input styles consistent
+- **JavaScript Scope & Validation**: avoiding duplicate declarations and explicitly checking name and email inputs
+- **Explicit UX Communication**: stating *"In-store pickup only"* prevents confusion around shipping
+- **Key Takeaway**: clean technical structure and reliable details directly build user trust
+
+---
+
+## Future Plans & Social Media
+
+Gradual growth connecting the digital touchpoint with the Crocetta store:
+
+- **Menu & Local Initiatives**: seasonal fillings, new doughs, tastings, and neighborhood events in Crocetta
+- **Backend Integration**: real form handling, automated email confirmations, and live pickup time slots
+- **Social Media Presence**:
+  - **Instagram**: visual storytelling, custom pasticciotto combinations, and behind-the-scenes
+  - **TikTok**: short videos on dough customization, Crocetta vibes, and Lecce roots
+  - **Facebook**: community updates, opening announcements, and local events
+
+---
+
+## Credits & AI Fair Use
+
+- **External sources & media**: *Source Serif 4* (Google Fonts), *Bootstrap Icons*, and web images/media from external websites (`[insert specific websites/URLs]`)
+- **Presentation format**: authored in Quarto Markdown (`.qmd`) and rendered to **Reveal.js** (`.html`)
+- **AI fair use**: used AI as a support tool for code review, debugging hints, and text/slide drafting/refinement; all code and project choices are understood and controlled by the author
+
+![](../imgs/logo.png){height="120px"}
+
+::: {.notes}
+Closing / AI disclosure: state clearly which external web sources you used for the photos/media and how AI helped during development while keeping full ownership of the project.
+:::
